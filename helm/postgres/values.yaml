@@ -1,0 +1,18 @@
+image:
+  repository: postgres
+  tag: "15"
+
+database: tododb
+user: todouser
+
+storage:
+  size: 1Gi
+  storageClass: local-path
+
+resources:
+  requests:
+    cpu: 100m
+    memory: 256Mi
+  limits:
+    cpu: 500m
+    memory: 512Mi

@@ -1,0 +1,37 @@
+replicaCount: 2
+
+image:
+  repository: nicholasjackson/fake-service
+  tag: v0.26.2
+  pullPolicy: IfNotPresent
+
+service:
+  type: ClusterIP
+  port: 3000
+  targetPort: 9090
+
+ingress:
+  enabled: true
+  className: nginx
+  host: todo.local
+
+resources:
+  requests:
+    cpu: 100m
+    memory: 128Mi
+  limits:
+    cpu: 500m
+    memory: 512Mi
+
+autoscaling:
+  enabled: true
+  minReplicas: 2
+  maxReplicas: 5
+  targetCPUUtilizationPercentage: 70
+
+postgres:
+  host: postgres-service
+  port: 5432
+  database: tododb
+  user: todouser
+  existingSecret: postgres-secret
